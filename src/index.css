@@ -1,0 +1,31 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* Custom styles if needed, but Tailwind should handle most */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif; /* Ensure this font is available or use a system fallback */
+  color: #333333;
+}
+
+/* Custom active link style for NavLink */
+.nav-link-active {
+  @apply text-primary-dark font-semibold;
+}
+
+.nav-link-inactive {
+  @apply text-text-light hover:text-primary transition-colors duration-200;
+}
+
+@media (min-width: 768px) {
+  .nav-link-active {
+    @apply relative after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:bg-primary after:scale-x-100 after:origin-left after:transition-transform after:duration-300;
+  }
+  .nav-link-inactive {
+    @apply relative after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:bg-primary after:scale-x-0 after:origin-left after:transition-transform after:duration-300 hover:after:scale-x-100;
+  }
+}
